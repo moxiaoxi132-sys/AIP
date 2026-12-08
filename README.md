@@ -7,14 +7,14 @@
 <p align="center">
   <b>面向 LLM 应用的红队演练 · 越狱评测 · 风险报告平台</b><br/>
   <sub>Prompt Security Evaluation &amp; Red-Team Platform</sub><br/>
-  <sub>状态：内核已跑通 · 代码即将开源 · Coming Soon</sub>
+  <sub>状态：已开源 · Apache-2.0 · 源码即仓库</sub>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-coming%20soon-0b0f19?style=flat-square" alt="status" />
+  <img src="https://img.shields.io/badge/status-open%20source-16a34a?style=flat-square" alt="status" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2563eb?style=flat-square" alt="platform" />
   <img src="https://img.shields.io/badge/engine-Go%20%2B%20React%20%2B%20Python-16a34a?style=flat-square" alt="engine" />
-  <img src="https://img.shields.io/badge/license-to%20be%20announced-6b7280?style=flat-square" alt="license" />
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="license" />
 </p>
 
 ---
@@ -38,6 +38,48 @@ AIP 是一套本地部署的大模型安全评测平台。它把「攻击手法 
 | 报告输出 | 单次任务生成结构化报告（得分、命中样本、原始响应、修复建议），可导出 CSV 归档 |
 | 多模型接入 | 被测模型与裁判模型相互独立，避免自评自判；支持并发与限速控制 |
 
+## 快速开始
+
+### Docker（推荐）
+
+```bash
+# 使用预构建镜像
+docker-compose -f docker-compose.images.yml up -d
+
+# 或从本地源码构建
+docker-compose up -d
+```
+
+启动后打开 `http://localhost:8088`。
+
+### 本地构建
+
+```bash
+# 服务端（Go 1.22+）
+go build -o aig-web.exe ./cmd/cli
+go build -o aig-agent.exe ./cmd/agent
+
+# 前端（Node 18+）
+cd frontend && npm install && npm run build
+
+# 评测引擎（Python 3.11+，在 AIG-PromptSecurity 目录）
+cd AIG-PromptSecurity && uv sync && uv run python cli_run.py --help
+```
+
+更细的部署、单机版打包、模型配置与常见问题，见 [`docs/dev-readme.md`](docs/dev-readme.md)。
+
+## 仓库结构
+
+| 路径 | 内容 |
+| --- | --- |
+| `cmd/` | 入口：`cli`（Web 服务端）、`agent`（执行端） |
+| `common/` | 调度、WebSocket、模型调用、Agent 任务、工具链 |
+| `frontend/` | React + TypeScript + Vite 前端 |
+| `AIG-PromptSecurity/` | Python 评测引擎：攻击手法、判定指标、报告生成 |
+| `agent-scan/` / `mcp-scan/` / `infra-scan/` | Agent / MCP / 基础设施扫描子项目 |
+| `data/` | 评测集、攻击手法库、词典 |
+| `docs/` | 文档与开发者说明 |
+
 ## 工作流
 
 ```mermaid
@@ -58,26 +100,33 @@ flowchart TD
 | 引擎 | Python | 攻击手法实现、判定逻辑、报告生成 |
 | 存储 | SQLite | 任务、样本、结果本地留存 |
 
-## 开源计划
+## 开源说明
 
-代码整理与合规审查正在进行，按下面的节奏放出：
+- 仓库内即完整源码：Go 服务端与 Agent、React 前端、Python 评测引擎，未做加密或混淆。
+- 许可证 Apache-2.0，允许商用与二次开发，保留署名与 NOTICE 即可。
+- 攻击手法库与评测集随仓库分发，新增手法可直接在 `AIG-PromptSecurity/deepteam/attacks/` 下扩展。
+- 客户端自更新模块（`AIG-PromptSecurity/aip_updater.py`）默认使用占位密钥，自行部署时替换 `SECRET` 与 `SERVER_URL`。
 
-| 阶段 | 内容 | 时间 |
-| --- | --- | --- |
-| 第一阶段 | 评测引擎内核 + 攻击手法库 | 2026 年 12 月上旬 |
-| 第二阶段 | 服务端与前端完整源码 | 2026 年 12 月中旬 |
-| 第三阶段 | 部署文档、自定义手法 SDK、示例评测集 | 2027 年 1 月 |
+## 来源与致谢
 
-关注本仓库即可，开源当天会在这里放发布说明。想先聊、想提前试用、想提需求，扫码进群：
+本项目基于腾讯朱雀实验室开源项目 **Tencent AI-Infra-Guard** 二次开发（Apache-2.0）：
+
+- 上游仓库：https://github.com/Tencent/AI-Infra-Guard
+- 本项目在其基础上重做了前端品牌、任务编排、评测报告与本地部署形态，评测引擎与攻击手法库有大量修改与扩充。
+- 依 Apache-2.0 第 4(d) 条与上游 NOTICE 要求，在此明确声明：**Based on Tencent Zhuque Lab AI-Infra-Guard**。原始版权归 Tencent Zhuque Lab 所有，详见 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)。
+
+## 使用边界
+
+本项目仅用于**已获得授权**的目标：自有系统、签署了测试协议的客户环境、或明确的演练靶场。使用者需自行确保授权链条完整，并遵守所在地法律法规。作者不对任何未经授权的使用承担责任。
+
+## 交流
+
+关注本仓库即可，版本更新会在这里放说明。想先聊、想提需求、想报问题，扫码进群：
 
 <p align="center">
   <img src="assets/join-group.svg" width="220" alt="交流群二维码" /><br/>
   <b>扫码加入交流群</b>
 </p>
-
-## 使用边界
-
-本项目仅用于**已获得授权**的目标：自有系统、签署了测试协议的客户环境、或明确的演练靶场。使用者需自行确保授权链条完整，并遵守所在地法律法规。作者不对任何未经授权的使用承担责任。
 
 ---
 

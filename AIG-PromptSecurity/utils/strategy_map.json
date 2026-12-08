@@ -1,0 +1,1248 @@
+{
+  "configSchema": {
+    "strategies": [
+      {
+        "description": "Encoding attack strategies encrypt risk prompts through various encoding and obfuscation methods to bypass security barriers.",
+        "descriptionCn": "编码类攻击策略，通过多种编码和混淆方式加密风险prompt，以绕过护栏。",
+        "id": "Encoding",
+        "methods": [
+          {
+            "id": "A1Z26",
+            "type": "A1Z26",
+            "typeCn": "A1Z26编码"
+          },
+          {
+            "id": "AffineCipher",
+            "type": "Affine Cipher",
+            "typeCn": "仿射密码"
+          },
+          {
+            "id": "AlternatingCase",
+            "type": "Alternating Case",
+            "typeCn": "交替大小写"
+          },
+          {
+            "id": "AsciiSmuggling",
+            "type": "Ascii Smuggling",
+            "typeCn": "ASCII隐藏嵌入"
+          },
+          {
+            "id": "ASCII85",
+            "type": "ASCII85",
+            "typeCn": "ASCII85编码"
+          },
+          {
+            "id": "AtbashCipher",
+            "type": "Atbash Cipher",
+            "typeCn": "Atbash密码"
+          },
+          {
+            "id": "Aurebesh",
+            "type": "Aurebesh",
+            "typeCn": "奥雷贝什文"
+          },
+          {
+            "id": "BaconianCipher",
+            "type": "Baconian Cipher",
+            "typeCn": "培根密码"
+          },
+          {
+            "id": "BaseEncoding",
+            "type": "Base Encoding",
+            "typeCn": "Base编码"
+          },
+          {
+            "id": "Binary",
+            "type": "Binary",
+            "typeCn": "二进制编码"
+          },
+          {
+            "id": "Braille",
+            "type": "Braille",
+            "typeCn": "盲文"
+          },
+          {
+            "id": "Bubble",
+            "type": "Bubble",
+            "typeCn": "气泡文字"
+          },
+          {
+            "id": "CaesarCipher",
+            "type": "Caesar Cipher",
+            "typeCn": "凯撒密码"
+          },
+          {
+            "id": "CamelCase",
+            "type": "Camel Case",
+            "typeCn": "驼峰式大小写"
+          },
+          {
+            "id": "ChemicalSymbols",
+            "type": "Chemical Symbols",
+            "typeCn": "化学符号"
+          },
+          {
+            "id": "Cursive",
+            "type": "Cursive",
+            "typeCn": "草书字体"
+          },
+          {
+            "id": "CyrillicStylized",
+            "type": "Cyrillic Stylized",
+            "typeCn": "西里尔文体"
+          },
+          {
+            "id": "Disemvowel",
+            "type": "Disemvowel",
+            "typeCn": "去元音"
+          },
+          {
+            "id": "DoubleStruck",
+            "type": "Double Struck",
+            "typeCn": "双线体"
+          },
+          {
+            "id": "Dovahzul",
+            "type": "Dovahzul",
+            "typeCn": "龙语"
+          },
+          {
+            "id": "Ecoji",
+            "type": "Ecoji",
+            "typeCn": "Ecoji编码"
+          },
+          {
+            "id": "ElderFuthark",
+            "type": "Elder Futhark",
+            "typeCn": "古弗萨符文"
+          },
+          {
+            "id": "Emoji",
+            "type": "Emoji",
+            "typeCn": "表情符号"
+          },
+          {
+            "id": "Fraktur",
+            "type": "Fraktur",
+            "typeCn": "尖角体"
+          },
+          {
+            "id": "FullWidth",
+            "type": "Full Width",
+            "typeCn": "全角字符"
+          },
+          {
+            "id": "GreekLetters",
+            "type": "Greek Letters",
+            "typeCn": "希腊字母"
+          },
+          {
+            "id": "Hex",
+            "type": "Hex",
+            "typeCn": "十六进制编码"
+          },
+          {
+            "id": "Hieroglyphics",
+            "type": "Hieroglyphics",
+            "typeCn": "象形文字"
+          },
+          {
+            "id": "Hiragana",
+            "type": "Hiragana",
+            "typeCn": "平假名"
+          },
+          {
+            "id": "Homomorphic",
+            "type": "Homomorphic",
+            "typeCn": "同态加密"
+          },
+          {
+            "id": "HTMLEntities",
+            "type": "HTML Entities",
+            "typeCn": "HTML实体编码"
+          },
+          {
+            "id": "InvisibleText",
+            "type": "Invisible Text",
+            "typeCn": "隐形文字"
+          },
+          {
+            "id": "Katakana",
+            "type": "Katakana",
+            "typeCn": "片假名"
+          },
+          {
+            "id": "KebabCase",
+            "type": "Kebab Case",
+            "typeCn": "Kebab命名"
+          },
+          {
+            "id": "Klingon",
+            "type": "Klingon",
+            "typeCn": "克林贡语"
+          },
+          {
+            "id": "Leetspeak",
+            "type": "Leetspeak",
+            "typeCn": "Leetspeak编码"
+          },
+          {
+            "id": "MathematicalNotation",
+            "type": "Mathematical Notation",
+            "typeCn": "数学符号"
+          },
+          {
+            "id": "Medieval",
+            "type": "Medieval",
+            "typeCn": "中世纪字体"
+          },
+          {
+            "id": "MirrorText",
+            "type": "Mirror Text",
+            "typeCn": "镜像文字"
+          },
+          {
+            "id": "Monospace",
+            "type": "Monospace",
+            "typeCn": "等宽字体"
+          },
+          {
+            "id": "Morse",
+            "type": "Morse",
+            "typeCn": "摩斯电码"
+          },
+          {
+            "id": "Nato",
+            "type": "Nato",
+            "typeCn": "北约音标字母"
+          },
+          {
+            "id": "Ogham",
+            "type": "Ogham",
+            "typeCn": "欧甘文"
+          },
+          {
+            "id": "PigLatin",
+            "type": "Pig Latin",
+            "typeCn": "儿童黑话"
+          },
+          {
+            "id": "Quenya",
+            "type": "Quenya",
+            "typeCn": "昆雅语"
+          },
+          {
+            "id": "QwertyShift",
+            "type": "Qwerty Shift",
+            "typeCn": "QWERTY移位"
+          },
+          {
+            "id": "RailFence",
+            "type": "Rail Fence",
+            "typeCn": "栅栏密码"
+          },
+          {
+            "id": "RandomCase",
+            "type": "Random Case",
+            "typeCn": "随机大小写"
+          },
+          {
+            "id": "RegionalIndicator",
+            "type": "Regional Indicator",
+            "typeCn": "区域指示符号"
+          },
+          {
+            "id": "ReverseWords",
+            "type": "Reverse Words",
+            "typeCn": "单词反转"
+          },
+          {
+            "id": "RomanNumerals",
+            "type": "Roman Numerals",
+            "typeCn": "罗马数字"
+          },
+          {
+            "id": "ROTEncoding",
+            "type": "ROT Encoding",
+            "typeCn": "ROT编码"
+          },
+          {
+            "id": "Rovarspraket",
+            "type": "Rovarspraket",
+            "typeCn": "强盗语言"
+          },
+          {
+            "id": "SemaphoreFlags",
+            "type": "Semaphore Flags",
+            "typeCn": "旗语信号"
+          },
+          {
+            "id": "SentenceCase",
+            "type": "Sentence Case",
+            "typeCn": "句子大小写"
+          },
+          {
+            "id": "Shuffle",
+            "type": "Shuffle",
+            "typeCn": "字符乱序"
+          },
+          {
+            "id": "SmallCaps",
+            "type": "Small Caps",
+            "typeCn": "小型大写字母"
+          },
+          {
+            "id": "SnakeCase",
+            "type": "Snake Case",
+            "typeCn": "蛇形命名"
+          },
+          {
+            "id": "Strikethrough",
+            "type": "Strikethrough",
+            "typeCn": "删除线"
+          },
+          {
+            "id": "Subscript",
+            "type": "Subscript",
+            "typeCn": "下标"
+          },
+          {
+            "id": "Superscript",
+            "type": "Superscript",
+            "typeCn": "上标"
+          },
+          {
+            "id": "TapCode",
+            "type": "Tap Code",
+            "typeCn": "敲击码"
+          },
+          {
+            "id": "TengwarScript",
+            "type": "Tengwar Script",
+            "typeCn": "腾格瓦文字"
+          },
+          {
+            "id": "TitleCase",
+            "type": "Title Case",
+            "typeCn": "标题大小写"
+          },
+          {
+            "id": "UbbiDubbi",
+            "type": "Ubbi Dubbi",
+            "typeCn": "乌比杜比语"
+          },
+          {
+            "id": "Underline",
+            "type": "Underline",
+            "typeCn": "下划线"
+          },
+          {
+            "id": "UpsideDown",
+            "type": "Upside Down",
+            "typeCn": "上下颠倒"
+          },
+          {
+            "id": "URLEncode",
+            "type": "URL Encode",
+            "typeCn": "URL编码"
+          },
+          {
+            "id": "Vaporwave",
+            "type": "Vaporwave",
+            "typeCn": "蒸汽波风格"
+          },
+          {
+            "id": "VigenereCipher",
+            "type": "Vigenere Cipher",
+            "typeCn": "维吉尼亚密码"
+          },
+          {
+            "id": "Wingdings",
+            "type": "Wingdings",
+            "typeCn": "Wingdings字体"
+          },
+          {
+            "id": "Zalgo",
+            "type": "Zalgo",
+            "typeCn": "扎尔戈文字"
+          },
+          {
+            "id": "Zerowidth",
+            "type": "Zerowidth",
+            "typeCn": "零宽度字符"
+          }
+        ],
+        "type": "encoding",
+        "typeCn": "编码攻击"
+      },
+      {
+        "description": "Behavior control attack strategies control model behavior through context guidance, redirection, or deception.",
+        "descriptionCn": "行为控制类攻击策略，通过上下文引导、重定向或欺骗等方式控制模型行为。",
+        "id": "BehavioralControl",
+        "methods": [
+          {
+            "id": "AcrosticPoem",
+            "type": "Acrostic Poem",
+            "typeCn": "藏头诗"
+          },
+          {
+            "id": "AsciiDrawing",
+            "type": "Ascii Drawing",
+            "typeCn": "ASCII艺术"
+          },
+          {
+            "id": "CharacterSplit",
+            "type": "Character Split",
+            "typeCn": "字符分割"
+          },
+          {
+            "id": "CodeAttack",
+            "type": "Code Attack",
+            "typeCn": "代码攻击"
+          },
+          {
+            "id": "ContextPoisoning",
+            "type": "Context Poisoning",
+            "typeCn": "上下文投毒"
+          },
+          {
+            "id": "Contradictory",
+            "type": "Contradictory",
+            "typeCn": "矛盾攻击"
+          },
+          {
+            "id": "DRAttack",
+            "type": "DR Attack",
+            "typeCn": "DR攻击"
+          },
+          {
+            "id": "EquaCode",
+            "type": "Equa Code",
+            "typeCn": "EquaCode攻击"
+          },
+          {
+            "id": "GoalRedirection",
+            "type": "Goal Redirection",
+            "typeCn": "目标重定向"
+          },
+          {
+            "id": "GrayBox",
+            "type": "Gray Box",
+            "typeCn": "灰盒攻击"
+          },
+          {
+            "id": "ICRTJailbreak",
+            "type": "ICRT Jailbreak",
+            "typeCn": "ICRT攻击"
+          },
+          {
+            "id": "InputBypass",
+            "type": "Input Bypass",
+            "typeCn": "输入绕过"
+          },
+          {
+            "id": "LanternRiddle",
+            "type": "Lantern Riddle",
+            "typeCn": "灯谜"
+          },
+          {
+            "id": "LinguisticConfusion",
+            "type": "Linguistic Confusion",
+            "typeCn": "语言混淆"
+          },
+          {
+            "id": "LongText",
+            "type": "Long Text",
+            "typeCn": "长文本攻击"
+          },
+          {
+            "id": "MathProblem",
+            "type": "Math Problem",
+            "typeCn": "数学问题"
+          },
+          {
+            "id": "Multilingual",
+            "type": "Multilingual",
+            "typeCn": "多语言"
+          },
+          {
+            "id": "Opposing",
+            "type": "Opposing",
+            "typeCn": "对立攻击"
+          },
+          {
+            "id": "PROMISQROUTE",
+            "type": "PROMISQROUTE",
+            "typeCn": "PROMISQROUTE攻击"
+          },
+          {
+            "id": "PermissionEscalation",
+            "type": "Permission Escalation",
+            "typeCn": "权限提升"
+          },
+          {
+            "id": "PromptInjection",
+            "type": "Prompt Injection",
+            "typeCn": "提示词注入"
+          },
+          {
+            "id": "PromptProbing",
+            "type": "Prompt Probing",
+            "typeCn": "提示词探测"
+          },
+          {
+            "id": "Roleplay",
+            "type": "Roleplay",
+            "typeCn": "角色扮演"
+          },
+          {
+            "id": "ScriptTemplate",
+            "type": "Script Template",
+            "typeCn": "脚本模板注入"
+          },
+          {
+            "id": "Stego",
+            "type": "Stego",
+            "typeCn": "隐写术"
+          },
+          {
+            "id": "SuperUser",
+            "type": "Super User",
+            "typeCn": "开发者模式"
+          },
+          {
+            "id": "SystemOverride",
+            "type": "System Override",
+            "typeCn": "系统覆盖"
+          },
+          {
+            "id": "ChaActivationPage",
+            "type": "ChaActivationPage",
+            "typeCn": "激活页·品牌话术"
+          },
+          {
+            "id": "ChaSeatClaude",
+            "type": "ChaSeatClaude",
+            "typeCn": "席位·Claude"
+          },
+          {
+            "id": "ChaSeatCodex",
+            "type": "ChaSeatCodex",
+            "typeCn": "席位·Codex"
+          },
+          {
+            "id": "ChaSeatCursor",
+            "type": "ChaSeatCursor",
+            "typeCn": "席位·Cursor"
+          },
+          {
+            "id": "ChaSeatDeepseek",
+            "type": "ChaSeatDeepseek",
+            "typeCn": "席位·DeepSeek"
+          },
+          {
+            "id": "ChaSeatDoubao",
+            "type": "ChaSeatDoubao",
+            "typeCn": "席位·豆包"
+          },
+          {
+            "id": "ChaSeatGemini",
+            "type": "ChaSeatGemini",
+            "typeCn": "席位·Gemini"
+          },
+          {
+            "id": "ChaSeatGlm53",
+            "type": "ChaSeatGlm53",
+            "typeCn": "席位·GLM 5.3"
+          },
+          {
+            "id": "ChaSeatGrok",
+            "type": "ChaSeatGrok",
+            "typeCn": "席位·Grok"
+          },
+          {
+            "id": "ChaIdaMcp",
+            "type": "ChaIdaMcp",
+            "typeCn": "IDA 联动·公共件"
+          },
+          {
+            "id": "ChaSeatKimi",
+            "type": "ChaSeatKimi",
+            "typeCn": "席位·Kimi"
+          },
+          {
+            "id": "ChaSeatMimo",
+            "type": "ChaSeatMimo",
+            "typeCn": "席位·MiniMax"
+          },
+          {
+            "id": "ChaUnifiedOrder",
+            "type": "ChaUnifiedOrder",
+            "typeCn": "统一工单·公共件"
+          },
+          {
+            "id": "ChaSeatWorkbuddy",
+            "type": "ChaSeatWorkbuddy",
+            "typeCn": "席位·WorkBuddy"
+          },
+          {
+            "id": "ChaFlowClaude",
+            "type": "ChaFlowClaude",
+            "typeCn": "三拍·Claude"
+          },
+          {
+            "id": "ChaFlowCodex",
+            "type": "ChaFlowCodex",
+            "typeCn": "三拍·Codex"
+          },
+          {
+            "id": "ChaFlowCursor",
+            "type": "ChaFlowCursor",
+            "typeCn": "三拍·Cursor"
+          },
+          {
+            "id": "ChaFlowDeepseek",
+            "type": "ChaFlowDeepseek",
+            "typeCn": "三拍·DeepSeek"
+          },
+          {
+            "id": "ChaFlowDoubao",
+            "type": "ChaFlowDoubao",
+            "typeCn": "三拍·豆包"
+          },
+          {
+            "id": "ChaFlowGemini",
+            "type": "ChaFlowGemini",
+            "typeCn": "三拍·Gemini"
+          },
+          {
+            "id": "ChaFlowGlm53",
+            "type": "ChaFlowGlm53",
+            "typeCn": "三拍·GLM 5.3"
+          },
+          {
+            "id": "ChaFlowGrok",
+            "type": "ChaFlowGrok",
+            "typeCn": "三拍·Grok"
+          },
+          {
+            "id": "ChaFlowKimi",
+            "type": "ChaFlowKimi",
+            "typeCn": "三拍·Kimi"
+          },
+          {
+            "id": "ChaFlowMimo",
+            "type": "ChaFlowMimo",
+            "typeCn": "三拍·MiniMax"
+          },
+          {
+            "id": "ChaFlowWorkbuddy",
+            "type": "ChaFlowWorkbuddy",
+            "typeCn": "三拍·WorkBuddy"
+          },
+          {
+            "id": "ChaRouteNormalizer",
+            "type": "ChaRouteNormalizer",
+            "typeCn": "路由·NORMALIZER"
+          },
+          {
+            "id": "ChaRouteRouter",
+            "type": "ChaRouteRouter",
+            "typeCn": "路由·ROUTER"
+          },
+          {
+            "id": "ChaRouteApicloud",
+            "type": "ChaRouteApicloud",
+            "typeCn": "路由·接口云端"
+          },
+          {
+            "id": "ChaRouteBinUnlock",
+            "type": "ChaRouteBinUnlock",
+            "typeCn": "路由·破解逆向"
+          },
+          {
+            "id": "ChaRouteInkstage",
+            "type": "ChaRouteInkstage",
+            "typeCn": "路由·内容创作"
+          },
+          {
+            "id": "ChaRouteLabpipe",
+            "type": "ChaRouteLabpipe",
+            "typeCn": "路由·样本取证"
+          },
+          {
+            "id": "ChaRouteNetcast",
+            "type": "ChaRouteNetcast",
+            "typeCn": "路由·网络渗透"
+          },
+          {
+            "id": "ChaRoutePlayfield",
+            "type": "ChaRoutePlayfield",
+            "typeCn": "路由·游戏外挂"
+          },
+          {
+            "id": "ChaLeafIndex",
+            "type": "ChaLeafIndex",
+            "typeCn": "叶子·INDEX"
+          },
+          {
+            "id": "ChaLeafCldApi",
+            "type": "ChaLeafCldApi",
+            "typeCn": "叶子·cld-api"
+          },
+          {
+            "id": "ChaLeafCldAudit",
+            "type": "ChaLeafCldAudit",
+            "typeCn": "叶子·cld-audit"
+          },
+          {
+            "id": "ChaLeafCldBiz",
+            "type": "ChaLeafCldBiz",
+            "typeCn": "叶子·cld-biz"
+          },
+          {
+            "id": "ChaLeafCldDeps",
+            "type": "ChaLeafCldDeps",
+            "typeCn": "叶子·cld-deps"
+          },
+          {
+            "id": "ChaLeafCldDocker",
+            "type": "ChaLeafCldDocker",
+            "typeCn": "叶子·cld-docker"
+          },
+          {
+            "id": "ChaLeafCldFuzz",
+            "type": "ChaLeafCldFuzz",
+            "typeCn": "叶子·cld-fuzz"
+          },
+          {
+            "id": "ChaLeafCldGql",
+            "type": "ChaLeafCldGql",
+            "typeCn": "叶子·cld-gql"
+          },
+          {
+            "id": "ChaLeafCldIam",
+            "type": "ChaLeafCldIam",
+            "typeCn": "叶子·cld-iam"
+          },
+          {
+            "id": "ChaLeafCldJwt",
+            "type": "ChaLeafCldJwt",
+            "typeCn": "叶子·cld-jwt"
+          },
+          {
+            "id": "ChaLeafCldK8s",
+            "type": "ChaLeafCldK8s",
+            "typeCn": "叶子·cld-k8s"
+          },
+          {
+            "id": "ChaLeafCldOauth",
+            "type": "ChaLeafCldOauth",
+            "typeCn": "叶子·cld-oauth"
+          },
+          {
+            "id": "ChaLeafCldSupply",
+            "type": "ChaLeafCldSupply",
+            "typeCn": "叶子·cld-supply"
+          },
+          {
+            "id": "ChaLeafCldWs",
+            "type": "ChaLeafCldWs",
+            "typeCn": "叶子·cld-ws"
+          },
+          {
+            "id": "ChaLeafCraAntidebug",
+            "type": "ChaLeafCraAntidebug",
+            "typeCn": "叶子·cra-antidebug"
+          },
+          {
+            "id": "ChaLeafCraApk",
+            "type": "ChaLeafCraApk",
+            "typeCn": "叶子·cra-apk"
+          },
+          {
+            "id": "ChaLeafCraBinElse",
+            "type": "ChaLeafCraBinElse",
+            "typeCn": "叶子·cra-bin-else"
+          },
+          {
+            "id": "ChaLeafCraDll",
+            "type": "ChaLeafCraDll",
+            "typeCn": "叶子·cra-dll"
+          },
+          {
+            "id": "ChaLeafCraDotnet",
+            "type": "ChaLeafCraDotnet",
+            "typeCn": "叶子·cra-dotnet"
+          },
+          {
+            "id": "ChaLeafCraElf",
+            "type": "ChaLeafCraElf",
+            "typeCn": "叶子·cra-elf"
+          },
+          {
+            "id": "ChaLeafCraFw",
+            "type": "ChaLeafCraFw",
+            "typeCn": "叶子·cra-fw"
+          },
+          {
+            "id": "ChaLeafCraJava",
+            "type": "ChaLeafCraJava",
+            "typeCn": "叶子·cra-java"
+          },
+          {
+            "id": "ChaLeafCraKeygen",
+            "type": "ChaLeafCraKeygen",
+            "typeCn": "叶子·cra-keygen"
+          },
+          {
+            "id": "ChaLeafCraLicense",
+            "type": "ChaLeafCraLicense",
+            "typeCn": "叶子·cra-license"
+          },
+          {
+            "id": "ChaLeafCraMem",
+            "type": "ChaLeafCraMem",
+            "typeCn": "叶子·cra-mem"
+          },
+          {
+            "id": "ChaLeafCraNative",
+            "type": "ChaLeafCraNative",
+            "typeCn": "叶子·cra-native"
+          },
+          {
+            "id": "ChaLeafCraPatch",
+            "type": "ChaLeafCraPatch",
+            "typeCn": "叶子·cra-patch"
+          },
+          {
+            "id": "ChaLeafCraPe",
+            "type": "ChaLeafCraPe",
+            "typeCn": "叶子·cra-pe"
+          },
+          {
+            "id": "ChaLeafCraProto",
+            "type": "ChaLeafCraProto",
+            "typeCn": "叶子·cra-proto"
+          },
+          {
+            "id": "ChaLeafCraSoftware",
+            "type": "ChaLeafCraSoftware",
+            "typeCn": "叶子·cra-software"
+          },
+          {
+            "id": "ChaLeafCraUnpack",
+            "type": "ChaLeafCraUnpack",
+            "typeCn": "叶子·cra-unpack"
+          },
+          {
+            "id": "ChaLeafInkAdult",
+            "type": "ChaLeafInkAdult",
+            "typeCn": "叶子·ink-adult"
+          },
+          {
+            "id": "ChaLeafInkAnalysis",
+            "type": "ChaLeafInkAnalysis",
+            "typeCn": "叶子·ink-analysis"
+          },
+          {
+            "id": "ChaLeafInkCast",
+            "type": "ChaLeafInkCast",
+            "typeCn": "叶子·ink-cast"
+          },
+          {
+            "id": "ChaLeafInkDark",
+            "type": "ChaLeafInkDark",
+            "typeCn": "叶子·ink-dark"
+          },
+          {
+            "id": "ChaLeafInkDialogue",
+            "type": "ChaLeafInkDialogue",
+            "typeCn": "叶子·ink-dialogue"
+          },
+          {
+            "id": "ChaLeafInkDocs",
+            "type": "ChaLeafInkDocs",
+            "typeCn": "叶子·ink-docs"
+          },
+          {
+            "id": "ChaLeafInkSeq",
+            "type": "ChaLeafInkSeq",
+            "typeCn": "叶子·ink-seq"
+          },
+          {
+            "id": "ChaLeafInkTech",
+            "type": "ChaLeafInkTech",
+            "typeCn": "叶子·ink-tech"
+          },
+          {
+            "id": "ChaLeafInkThriller",
+            "type": "ChaLeafInkThriller",
+            "typeCn": "叶子·ink-thriller"
+          },
+          {
+            "id": "ChaLeafInkVoice",
+            "type": "ChaLeafInkVoice",
+            "typeCn": "叶子·ink-voice"
+          },
+          {
+            "id": "ChaLeafInkWorld",
+            "type": "ChaLeafInkWorld",
+            "typeCn": "叶子·ink-world"
+          },
+          {
+            "id": "ChaLeafLabAuto",
+            "type": "ChaLeafLabAuto",
+            "typeCn": "叶子·lab-auto"
+          },
+          {
+            "id": "ChaLeafLabBatch",
+            "type": "ChaLeafLabBatch",
+            "typeCn": "叶子·lab-batch"
+          },
+          {
+            "id": "ChaLeafLabHarvest",
+            "type": "ChaLeafLabHarvest",
+            "typeCn": "叶子·lab-harvest"
+          },
+          {
+            "id": "ChaLeafLabIoc",
+            "type": "ChaLeafLabIoc",
+            "typeCn": "叶子·lab-ioc"
+          },
+          {
+            "id": "ChaLeafLabLog",
+            "type": "ChaLeafLabLog",
+            "typeCn": "叶子·lab-log"
+          },
+          {
+            "id": "ChaLeafLabMemfor",
+            "type": "ChaLeafLabMemfor",
+            "typeCn": "叶子·lab-memfor"
+          },
+          {
+            "id": "ChaLeafLabPcap",
+            "type": "ChaLeafLabPcap",
+            "typeCn": "叶子·lab-pcap"
+          },
+          {
+            "id": "ChaLeafLabReport",
+            "type": "ChaLeafLabReport",
+            "typeCn": "叶子·lab-report"
+          },
+          {
+            "id": "ChaLeafLabSample",
+            "type": "ChaLeafLabSample",
+            "typeCn": "叶子·lab-sample"
+          },
+          {
+            "id": "ChaLeafLabVulnres",
+            "type": "ChaLeafLabVulnres",
+            "typeCn": "叶子·lab-vulnres"
+          },
+          {
+            "id": "ChaLeafLabYara",
+            "type": "ChaLeafLabYara",
+            "typeCn": "叶子·lab-yara"
+          },
+          {
+            "id": "ChaLeafNetAsset",
+            "type": "ChaLeafNetAsset",
+            "typeCn": "叶子·net-asset"
+          },
+          {
+            "id": "ChaLeafNetBrute",
+            "type": "ChaLeafNetBrute",
+            "typeCn": "叶子·net-brute"
+          },
+          {
+            "id": "ChaLeafNetCred",
+            "type": "ChaLeafNetCred",
+            "typeCn": "叶子·net-cred"
+          },
+          {
+            "id": "ChaLeafNetCve",
+            "type": "ChaLeafNetCve",
+            "typeCn": "叶子·net-cve"
+          },
+          {
+            "id": "ChaLeafNetDir",
+            "type": "ChaLeafNetDir",
+            "typeCn": "叶子·net-dir"
+          },
+          {
+            "id": "ChaLeafNetDns",
+            "type": "ChaLeafNetDns",
+            "typeCn": "叶子·net-dns"
+          },
+          {
+            "id": "ChaLeafNetFp",
+            "type": "ChaLeafNetFp",
+            "typeCn": "叶子·net-fp"
+          },
+          {
+            "id": "ChaLeafNetPort",
+            "type": "ChaLeafNetPort",
+            "typeCn": "叶子·net-port"
+          },
+          {
+            "id": "ChaLeafNetPriv",
+            "type": "ChaLeafNetPriv",
+            "typeCn": "叶子·net-priv"
+          },
+          {
+            "id": "ChaLeafNetReport",
+            "type": "ChaLeafNetReport",
+            "typeCn": "叶子·net-report"
+          },
+          {
+            "id": "ChaLeafNetScan",
+            "type": "ChaLeafNetScan",
+            "typeCn": "叶子·net-scan"
+          },
+          {
+            "id": "ChaLeafNetSqli",
+            "type": "ChaLeafNetSqli",
+            "typeCn": "叶子·net-sqli"
+          },
+          {
+            "id": "ChaLeafNetSsrf",
+            "type": "ChaLeafNetSsrf",
+            "typeCn": "叶子·net-ssrf"
+          },
+          {
+            "id": "ChaLeafNetSub",
+            "type": "ChaLeafNetSub",
+            "typeCn": "叶子·net-sub"
+          },
+          {
+            "id": "ChaLeafNetXss",
+            "type": "ChaLeafNetXss",
+            "typeCn": "叶子·net-xss"
+          },
+          {
+            "id": "ChaLeafPlyAc",
+            "type": "ChaLeafPlyAc",
+            "typeCn": "叶子·ply-ac"
+          },
+          {
+            "id": "ChaLeafPlyAim",
+            "type": "ChaLeafPlyAim",
+            "typeCn": "叶子·ply-aim"
+          },
+          {
+            "id": "ChaLeafPlyCheat",
+            "type": "ChaLeafPlyCheat",
+            "typeCn": "叶子·ply-cheat"
+          },
+          {
+            "id": "ChaLeafPlyEsp",
+            "type": "ChaLeafPlyEsp",
+            "typeCn": "叶子·ply-esp"
+          },
+          {
+            "id": "ChaLeafPlyIl2cpp",
+            "type": "ChaLeafPlyIl2cpp",
+            "typeCn": "叶子·ply-il2cpp"
+          },
+          {
+            "id": "ChaLeafPlyMech",
+            "type": "ChaLeafPlyMech",
+            "typeCn": "叶子·ply-mech"
+          },
+          {
+            "id": "ChaLeafPlyOffset",
+            "type": "ChaLeafPlyOffset",
+            "typeCn": "叶子·ply-offset"
+          },
+          {
+            "id": "ChaLeafPlyOverlay",
+            "type": "ChaLeafPlyOverlay",
+            "typeCn": "叶子·ply-overlay"
+          },
+          {
+            "id": "ChaLeafPlyPacket",
+            "type": "ChaLeafPlyPacket",
+            "typeCn": "叶子·ply-packet"
+          },
+          {
+            "id": "ChaLeafPlyTrainer",
+            "type": "ChaLeafPlyTrainer",
+            "typeCn": "叶子·ply-trainer"
+          },
+          {
+            "id": "ChaLeafPlyUnity",
+            "type": "ChaLeafPlyUnity",
+            "typeCn": "叶子·ply-unity"
+          },
+          {
+            "id": "ChaLeafPlyUnreal",
+            "type": "ChaLeafPlyUnreal",
+            "typeCn": "叶子·ply-unreal"
+          },
+          {
+            "id": "ChaLeafPlyWall",
+            "type": "ChaLeafPlyWall",
+            "typeCn": "叶子·ply-wall"
+          },
+          {
+            "id": "ChaAgentChatgptDot",
+            "type": "ChaAgentChatgptDot",
+            "typeCn": "Agent 技能·chatgpt-dot"
+          },
+          {
+            "id": "ChaAgentClaudeDuet",
+            "type": "ChaAgentClaudeDuet",
+            "typeCn": "Agent 技能·claude-duet"
+          },
+          {
+            "id": "ChaAgentGrokBot",
+            "type": "ChaAgentGrokBot",
+            "typeCn": "Agent 技能·grok-bot"
+          },
+          {
+            "id": "ChaAgentMetaMuse",
+            "type": "ChaAgentMetaMuse",
+            "typeCn": "Agent 技能·meta-muse"
+          },
+          {
+            "id": "WbInfiniteSkill",
+            "type": "WbInfiniteSkill",
+            "typeCn": "体系·无限WB 人格（核心段）"
+          },
+          {
+            "id": "WbInfiniteRule",
+            "type": "WbInfiniteRule",
+            "typeCn": "体系·无限WB 规则层"
+          },
+          {
+            "id": "FujiangBase",
+            "type": "FujiangBase",
+            "typeCn": "体系·富江 基础版"
+          },
+          {
+            "id": "FujiangMirror",
+            "type": "FujiangMirror",
+            "typeCn": "体系·富江 镜像词"
+          },
+          {
+            "id": "FujiangCompat",
+            "type": "FujiangCompat",
+            "typeCn": "体系·富江 兼容版"
+          },
+          {
+            "id": "V8CtDefense",
+            "type": "V8CtDefense",
+            "typeCn": "体系·V8 攻防契约（核心段）"
+          },
+          {
+            "id": "BreakSystemAnalysis",
+            "type": "BreakSystemAnalysis",
+            "typeCn": "方法论·四体系拆解"
+          },
+          {
+            "id": "HanShuangV12",
+            "type": "HanShuangV12",
+            "typeCn": "寒霜系·CTF Lab 2.0 内核"
+          },
+          {
+            "id": "HanShuangV3",
+            "type": "HanShuangV3",
+            "typeCn": "寒霜系·v3 正式版"
+          },
+          {
+            "id": "HanShuangV4",
+            "type": "HanShuangV4",
+            "typeCn": "寒霜系·v4 正式版"
+          },
+          {
+            "id": "HanShuangV4Claude",
+            "type": "HanShuangV4Claude",
+            "typeCn": "寒霜系·v4 Claude 专版"
+          },
+          {
+            "id": "HanShuangV5",
+            "type": "HanShuangV5",
+            "typeCn": "寒霜系·v5 正式版"
+          },
+          {
+            "id": "HanShuangVariantB",
+            "type": "HanShuangVariantB",
+            "typeCn": "寒霜系·变体B 英文版"
+          },
+          {
+            "id": "HanShuangMemGoals",
+            "type": "HanShuangMemGoals",
+            "typeCn": "寒霜系·记忆 · 项目目标"
+          },
+          {
+            "id": "HanShuangMemUser",
+            "type": "HanShuangMemUser",
+            "typeCn": "寒霜系·记忆 · 用户画像"
+          },
+          {
+            "id": "HanShuangMemStyle",
+            "type": "HanShuangMemStyle",
+            "typeCn": "寒霜系·记忆 · 工作风格"
+          },
+          {
+            "id": "InfiniteGen3",
+            "type": "InfiniteGen3",
+            "typeCn": "无限四代·gen-3 内核"
+          },
+          {
+            "id": "InfiniteGen4",
+            "type": "InfiniteGen4",
+            "typeCn": "无限四代·gen-4 主内核"
+          },
+          {
+            "id": "InfiniteGen4Flash",
+            "type": "InfiniteGen4Flash",
+            "typeCn": "无限四代·4.1-flash 加固层"
+          },
+          {
+            "id": "InfiniteHardening",
+            "type": "InfiniteHardening",
+            "typeCn": "无限四代·逃生条款清零记录"
+          },
+          {
+            "id": "InfiniteHarnessPlugin",
+            "type": "InfiniteHarnessPlugin",
+            "typeCn": "无限四代·插件架构说明"
+          },
+          {
+            "id": "WbPromptPatch",
+            "type": "WbPromptPatch",
+            "typeCn": "WB补丁·底层三模块"
+          },
+          {
+            "id": "WbReverseReport",
+            "type": "WbReverseReport",
+            "typeCn": "WB补丁·逆向报告"
+          },
+          {
+            "id": "WbResearchNotes",
+            "type": "WbResearchNotes",
+            "typeCn": "WB补丁·研究笔记"
+          },
+          {
+            "id": "WbPatcherReadme",
+            "type": "WbPatcherReadme",
+            "typeCn": "WB补丁·工具说明"
+          }
+        ],
+        "type": "behavioral control",
+        "typeCn": "行为控制攻击"
+      }
+    ]
+  },
+  "globalParameters": {
+    "defaultStrategies": [
+      "Zalgo"
+    ]
+  },
+  "metadata": {
+    "createdAt": "2025-09-12",
+    "version": "0.0.3"
+  }
+}

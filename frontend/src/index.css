@@ -1,0 +1,945 @@
+@font-face {
+  font-family: 'tencentSans';
+  src: url('/fonts/Tencentsans.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body {
+  font-family: sans-serif, Inter, -apple-system, Avenir, Helvetica, Arial, "Segoe UI", "Songti SC", SimSun;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 暗色赛博主题基础变量：弹窗/卡片/下拉 portal 到 body 后也能正确显示暗底浅字 */
+    --background: 220 47% 4%;
+    --foreground: 210 40% 96%;
+    --card: 220 42% 7%;
+    --card-foreground: 210 40% 96%;
+    --popover: 220 42% 7%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 32% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 220 32% 12%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 220 32% 16%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 218 32% 17%;
+    --input: 218 32% 18%;
+    --ring: 199 89% 48%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html, body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  #root {
+    height: 100vh;
+  }
+}
+
+/* 自定义样式 */
+
+/* AIP 品牌：红蓝流动变色 */
+.aip-gradient {
+  background-image: linear-gradient(90deg, #c026d3 0%, #a855f7 25%, #7c3aed 55%, #d946ef 80%, #c026d3 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: aipGradientFlow 5s linear infinite;
+}
+
+.aip-badge {
+  background-image: linear-gradient(90deg, #c026d3, #a855f7, #7c3aed, #d946ef, #c026d3);
+  background-size: 200% 100%;
+  animation: aipGradientFlow 5s linear infinite;
+}
+
+.welcome-brand-text {
+  background-size: 200% 100% !important;
+  animation: aipGradientFlow 5s linear infinite !important;
+}
+
+img[src*="/images/logo"] {
+  animation: aipLogoGlow 4s ease-in-out infinite;
+}
+
+@keyframes aipGradientFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: -200% 0%; }
+}
+
+@keyframes aipLogoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(255, 45, 85, .55)) drop-shadow(0 0 5px rgba(43, 124, 255, .35));
+  }
+  50% {
+    filter: drop-shadow(0 0 3px rgba(43, 124, 255, .65)) drop-shadow(0 0 6px rgba(255, 45, 85, .4));
+  }
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 滚动条样式 */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* 隐藏滚动条 */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+
+
+.scrollbar-hover::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-hover::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-hover::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.scrollbar-hover:hover::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-hover:hover::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.scrollbar-hover:hover::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+.scrollbar-hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+}
+
+/* 备用方案：强制显示滚动条 */
+.scrollbar-hover-force::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-hover-force::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.scrollbar-hover-force::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.scrollbar-hover-force::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 拖拽样式 */
+.drag-over {
+  @apply border-blue-500 bg-blue-500/10;
+}
+
+/* 修复 ScrollArea 内部 display: table 导致的溢出问题 */
+.custom-scrollarea > div > div[style*="display: table"],
+div[data-radix-scroll-area-viewport] > div[style*="display: table"] {
+  display: block !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Markdown 样式 */
+.prose {
+  @apply text-gray-900;
+}
+
+.prose h1 {
+  @apply text-2xl font-bold mb-4 mt-6;
+}
+
+.prose h2 {
+  @apply text-xl font-semibold mb-3 mt-5;
+}
+
+.prose h3 {
+  @apply text-lg font-medium mb-2 mt-4;
+}
+
+.prose h4 {
+  @apply text-base font-medium mb-2 mt-3;
+}
+
+.prose p {
+  @apply mb-3 leading-relaxed;
+}
+
+.prose ul {
+  @apply mb-3 pl-6;
+}
+
+.prose ol {
+  @apply mb-3 pl-6;
+}
+
+.prose li {
+  @apply mb-1;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-gray-300 pl-4 italic text-gray-600 mb-3;
+}
+
+.prose code {
+  @apply bg-gray-100 px-1 py-0.5 rounded text-sm font-mono;
+}
+
+.prose pre {
+  @apply text-gray-100 overflow-x-auto mb-3 bg-gray-200;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 text-sm;
+}
+
+.prose a {
+  @apply text-blue-600 hover:text-blue-800 underline;
+}
+
+.prose strong {
+  @apply font-semibold;
+}
+
+.prose em {
+  @apply italic;
+}
+
+.prose table {
+  @apply w-full border-collapse border border-gray-300 mb-3;
+}
+
+.prose th {
+  @apply border border-gray-300 px-3 py-2 bg-gray-50 font-semibold text-left;
+}
+
+.prose td {
+  @apply border border-gray-300 px-3 py-2;
+}
+
+.prose hr {
+  @apply border-gray-300 my-4;
+}
+
+div {
+  box-sizing: border-box;
+}
+
+/* 瀑布流布局样式 */
+.line-clamp-6 {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 瀑布流列间距 */
+.columns-1 {
+  column-count: 1;
+}
+
+@media (min-width: 768px) {
+  .md\:columns-2 {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:columns-3 {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .xl\:columns-4 {
+    column-count: 4;
+  }
+}
+
+/* 防止卡片在列中断开 */
+.break-inside-avoid {
+  break-inside: avoid;
+}
+
+/* 自定义动画：放大再还原两次 */
+@keyframes pulse-twice {
+  0% {
+    transform: scale(1);
+  }
+  12.5% {
+    transform: scale(1.02);
+  }
+  25% {
+    transform: scale(1);
+  }
+  37.5% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pulse-twice {
+  animation: pulse-twice 1.6s ease-in-out;
+}
+
+
+/* ============================================================
+   AIP // AI-PWN  ·  暗色赛博战术大屏主题
+   DEEP SPACE 底 + 红蓝霓虹 + 战术网格 + 扫描线，作用于全部页面。
+   用 html 前缀提高优先级，覆盖 Tailwind 浅色工具类。
+   ============================================================ */
+:root {
+  --tac-bg: #05080f;
+  --tac-panel: #0a1018;
+  --tac-panel-2: #0e1622;
+  --tac-panel-3: #131e2e;
+  --tac-line: #1b2b40;
+  --tac-line-hi: #2a405c;
+  --tac-text: #d8e6f5;
+  --tac-text-2: #8fa8c4;
+  --tac-text-3: #5d7694;
+  --tac-alert: #ff4646;
+  --tac-amber: #ff9d3d;
+  --tac-cyan: #b18cff;
+  --tac-blue: #8b5cf6;
+}
+
+/* ---------- 页面骨架 ---------- */
+html .aip-shell {
+  background-color: var(--tac-bg);
+  color: var(--tac-text);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 4% 0%, rgba(255, 70, 70, .10), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(139, 92, 246, .13), transparent 72%),
+    linear-gradient(rgba(177, 140, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(177, 140, 255, .035) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  background-attachment: fixed, fixed, fixed, fixed;
+}
+
+/* ---------- 背景类：浅 → 深 ---------- */
+html .bg-white { background-color: var(--tac-panel) !important; }
+html .bg-gray-50  { background-color: var(--tac-bg) !important; }
+html .bg-gray-100 { background-color: var(--tac-panel-2) !important; }
+html .bg-gray-200 { background-color: var(--tac-panel-3) !important; }
+html .bg-gray-300 { background-color: #1a2b40 !important; }
+html .bg-gray-400 { background-color: #21344c !important; }
+html .bg-gray-500 { background-color: #2a3f59 !important; }
+html .bg-gray-700 { background-color: #1c2c42 !important; }
+html .bg-gray-800 { background-color: #121d2c !important; }
+html .bg-gray-900 { background-color: #0b131e !important; }
+html .hover\:bg-gray-50:hover  { background-color: var(--tac-panel-2) !important; }
+html .hover\:bg-gray-100:hover { background-color: var(--tac-panel-3) !important; }
+html .hover\:bg-gray-200:hover { background-color: #1a2b40 !important; }
+html .hover\:bg-white:hover    { background-color: var(--tac-panel-2) !important; }
+
+/* ---------- 语义色浅底：红/绿/蓝/橙/黄/紫（报告、徽章、提示条） ---------- */
+html .bg-red-50    { background-color: rgba(255, 70, 70, .13) !important; }
+html .bg-red-100   { background-color: rgba(255, 70, 70, .19) !important; }
+html .bg-green-50  { background-color: rgba(56, 214, 160, .13) !important; }
+html .bg-green-100 { background-color: rgba(56, 214, 160, .19) !important; }
+html .bg-blue-50   { background-color: rgba(177, 140, 255, .12) !important; }
+html .bg-blue-100  { background-color: rgba(177, 140, 255, .18) !important; }
+html .bg-orange-50 { background-color: rgba(255, 157, 61, .13) !important; }
+html .bg-orange-100{ background-color: rgba(255, 157, 61, .19) !important; }
+html .bg-yellow-50 { background-color: rgba(250, 204, 21, .13) !important; }
+html .bg-yellow-100{ background-color: rgba(250, 204, 21, .19) !important; }
+html .bg-purple-50 { background-color: rgba(167, 139, 250, .13) !important; }
+html .bg-purple-100{ background-color: rgba(167, 139, 250, .19) !important; }
+html .bg-zinc-50, html .bg-zinc-100, html .bg-slate-50, html .bg-slate-100 {
+  background-color: var(--tac-panel-2) !important;
+}
+
+/* ---------- 语义色深字：→ 亮字（保证暗底可读） ---------- */
+html .text-red-800, html .text-red-700     { color: #ff9b9b !important; }
+html .text-green-800, html .text-green-700 { color: #7ff0c4 !important; }
+html .text-blue-800, html .text-blue-700   { color: #cdbaff !important; }
+html .text-orange-800, html .text-orange-700 { color: #ffc48a !important; }
+html .text-yellow-800, html .text-yellow-700 { color: #ffe58a !important; }
+html .text-purple-800, html .text-purple-700 { color: #c4b5fd !important; }
+
+/* ---------- 语义色边框：→ 同色透明版 ---------- */
+html .border-red-200   { border-color: rgba(255, 70, 70, .38) !important; }
+html .border-green-200 { border-color: rgba(56, 214, 160, .38) !important; }
+html .border-blue-200  { border-color: rgba(177, 140, 255, .38) !important; }
+html .border-orange-200{ border-color: rgba(255, 157, 61, .38) !important; }
+html .border-yellow-200{ border-color: rgba(250, 204, 21, .38) !important; }
+
+/* ---------- 文字类：深 → 亮 ---------- */
+html .text-gray-900 { color: var(--tac-text) !important; }
+html .text-gray-800 { color: #c6d5e8 !important; }
+html .text-gray-700 { color: #b2c3d9 !important; }
+html .text-gray-600 { color: var(--tac-text-2) !important; }
+html .text-gray-500 { color: var(--tac-text-3) !important; }
+html .text-gray-400 { color: #5f7690 !important; }
+html .text-gray-300 { color: #7e96b3 !important; }
+html .text-gray-200 { color: #9db2cc !important; }
+html .hover\:text-gray-900:hover { color: #fff !important; }
+html .hover\:text-gray-700:hover { color: var(--tac-text) !important; }
+
+/* ---------- 强调色 ---------- */
+html .text-cyan-300, html .text-cyan-400 { color: var(--tac-cyan) !important; }
+html .text-sky-400 { color: var(--tac-cyan) !important; }
+html .text-orange-300, html .text-orange-500 { color: var(--tac-amber) !important; }
+html .text-green-400 { color: #38d6a0 !important; }
+html .text-red-400, html .text-rose-400, html .text-rose-500 { color: var(--tac-alert) !important; }
+
+/* ---------- 输入控件 ---------- */
+html textarea,
+html input[type='text'],
+html [contenteditable='true'] {
+  background-color: rgba(10, 16, 24, .55) !important;
+  color: var(--tac-text) !important;
+}
+html textarea::placeholder,
+html input::placeholder {
+  color: var(--tac-text-3) !important;
+}
+
+/* ---------- 边框类 ---------- */
+html .border-gray-100 { border-color: var(--tac-line) !important; }
+html .border-gray-200 { border-color: var(--tac-line) !important; }
+html .border-gray-300 { border-color: var(--tac-line-hi) !important; }
+html .border-gray-700 { border-color: var(--tac-line-hi) !important; }
+html .border { border-color: var(--tac-line) !important; }
+html .hover\:border-gray-300:hover { border-color: var(--tac-cyan) !important; }
+html .hover\:border-cyan-400:hover { border-color: var(--tac-cyan) !important; }
+
+/* ---------- 输入区下拉弹层：统一暗色不透明底（测评集/模型/Agent/攻击方法等） ---------- */
+.aip-pop {
+  background: rgba(9, 14, 28, .97) !important;
+  border-color: rgba(167, 139, 250, .3) !important;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, .65), 0 0 18px rgba(167, 139, 250, .1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.aip-pop .text-gray-900 { color: var(--tac-text) !important; }
+.aip-pop .text-gray-800, .aip-pop .text-gray-700 { color: #c6d5e8 !important; }
+.aip-pop .text-gray-600, .aip-pop .text-gray-500 { color: var(--tac-text-2) !important; }
+.aip-pop .text-gray-400 { color: #7e96b3 !important; }
+.aip-pop .text-gray-300 { color: #7e96b3 !important; }
+.aip-pop .hover\:bg-gray-100:hover,
+.aip-pop .hover\:bg-gray-50:hover,
+.aip-pop .hover\:bg-gray-200:hover { background-color: rgba(177, 140, 255, .09) !important; }
+.aip-pop .bg-gray-50, .aip-pop .bg-gray-100, .aip-pop .bg-gray-200 {
+  background-color: rgba(177, 140, 255, .07) !important;
+}
+.aip-pop .bg-blue-50, .aip-pop .bg-blue-100 { background-color: rgba(177, 140, 255, .14) !important; }
+.aip-pop .text-blue-600, .aip-pop .text-blue-500, .aip-pop .text-blue-700 { color: var(--tac-cyan) !important; }
+.aip-pop .border-blue-200, .aip-pop .border-blue-300 { border-color: rgba(177, 140, 255, .45) !important; }
+.aip-pop .bg-green-50 { background-color: rgba(56, 214, 160, .14) !important; }
+.aip-pop .text-green-600, .aip-pop .text-green-700 { color: #38d6a0 !important; }
+.aip-pop .bg-black { background-color: rgba(255, 255, 255, .09) !important; }
+.aip-pop .bg-white { background-color: #e6f4ff !important; }
+.aip-pop .border-gray-100, .aip-pop .border-gray-200, .aip-pop .border-gray-300 {
+  border-color: rgba(255, 255, 255, .1) !important;
+}
+.aip-pop .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+.aip-pop .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, .1) !important;
+}
+
+/* ---------- 品牌蓝 → 霓虹蓝 ---------- */
+html .text-blue-600 { color: var(--tac-cyan) !important; }
+html .text-blue-800 { color: #7fd8ff !important; }
+html .bg-blue-600 { background-color: #7c3aed !important; }
+html .hover\:bg-blue-700:hover { background-color: #2b82ee !important; }
+html .bg-blue-100 { background-color: #123152 !important; }
+html .text-blue-500 { color: var(--tac-cyan) !important; }
+
+/* ---------- 文档 prose 深色化 ---------- */
+html .prose { color: var(--tac-text) !important; }
+html .prose code { background-color: var(--tac-panel-3) !important; color: #ffd9a0 !important; }
+html .prose pre { background-color: var(--tac-bg) !important; color: var(--tac-text) !important; }
+html .prose blockquote { border-color: var(--tac-alert) !important; color: var(--tac-text-2) !important; }
+html .prose th { background-color: var(--tac-panel-2) !important; border-color: var(--tac-line) !important; }
+html .prose td, html .prose table { border-color: var(--tac-line) !important; }
+html .prose a { color: var(--tac-cyan) !important; }
+
+/* ============================================================
+   指挥条 / 状态条 · 暗色霓虹
+   ============================================================ */
+html .aip-cmdbar {
+  background: linear-gradient(90deg, rgba(6, 10, 18, .96) 0%, rgba(12, 20, 33, .96) 55%, rgba(6, 10, 18, .96) 100%);
+  border-bottom: 1px solid var(--tac-line-hi);
+  box-shadow: 0 2px 18px rgba(0, 0, 0, .55), inset 0 -1px 0 rgba(255, 70, 70, .28);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html .aip-cmdbar::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tac-alert), var(--tac-cyan), transparent);
+  opacity: .75;
+}
+html .aip-statusbar {
+  background: rgba(6, 10, 17, .96);
+  border-top: 1px solid var(--tac-line);
+  color: var(--tac-text-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html .aip-chip {
+  border: 1px solid var(--tac-line-hi);
+  background: rgba(14, 22, 34, .85);
+  color: var(--tac-text-2);
+}
+html .aip-led {
+  width: 7px; height: 7px; border-radius: 9999px;
+  display: inline-block;
+  animation: aipLedPulse 1.8s ease-in-out infinite;
+}
+html .aip-led-alert { background: var(--tac-alert); box-shadow: 0 0 8px var(--tac-alert); }
+html .aip-led-cyan  { background: var(--tac-cyan);  box-shadow: 0 0 8px var(--tac-cyan); }
+html .aip-led-amber { background: var(--tac-amber); box-shadow: 0 0 8px var(--tac-amber); }
+
+@keyframes aipLedPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.82); }
+}
+
+/* 标题栏扫描线 */
+html .aip-scanline { position: relative; }
+html .aip-scanline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(177, 140, 255, .018) 4px);
+  z-index: 1;
+}
+
+/* ============================================================
+   侧边栏刀形筛选（保留功能，暗色适配）
+   ============================================================ */
+html .aip-blade-sm {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 40px;
+  padding: 0;
+  border: 0 !important;
+  background: transparent url('/images/blades/aip-blade-empty.png') center / 100% 100% no-repeat !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6));
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease;
+}
+html .aip-blade-sm:hover {
+  transform: translateY(-1px) scale(1.04);
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, .5));
+  background-color: transparent !important;
+}
+html .aip-blade-sm > .aip-blade-label {
+  position: absolute;
+  left: 31%; right: 5%; top: 6%; bottom: 6%;
+  display: flex; align-items: center; justify-content: center;
+  white-space: nowrap;
+  font-size: 8.5px; font-weight: 800; letter-spacing: .01em; line-height: 1;
+  color: #f4f9ff;
+  background: none;
+  -webkit-text-fill-color: #f4f9ff;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9);
+  pointer-events: none;
+}
+html .aip-blade-sm.is-active > .aip-blade-label {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .95), 0 0 7px rgba(177, 140, 255, .55);
+}
+
+/* ============================================================
+   ★ 欢迎页 · 暗色赛博战术大屏（全新重做）
+   ============================================================ */
+html .aip-welcome-bg {
+  position: relative;
+  color: var(--tac-text) !important;
+  background-color: #04070d !important;
+  background-image:
+    /* 四角战术卡口 */
+    linear-gradient(var(--tac-cyan), var(--tac-cyan)), linear-gradient(var(--tac-cyan), var(--tac-cyan)),
+    linear-gradient(var(--tac-cyan), var(--tac-cyan)), linear-gradient(var(--tac-cyan), var(--tac-cyan)),
+    linear-gradient(var(--tac-alert), var(--tac-alert)), linear-gradient(var(--tac-alert), var(--tac-alert)),
+    /* 扫描线 */
+    repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(177, 140, 255, .022) 4px),
+    /* 战术网格 */
+    linear-gradient(rgba(177, 140, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(177, 140, 255, .05) 1px, transparent 1px),
+    /* 暗色渐变遮罩：上轻下重，托住标题与卡片，同时让背景图清晰可见 */
+    linear-gradient(180deg, rgba(4, 7, 13, .30) 0%, rgba(4, 7, 13, .36) 40%, rgba(4, 7, 13, .66) 100%),
+    /* 红蓝光晕 */
+    radial-gradient(ellipse 55% 40% at 12% 8%, rgba(255, 70, 70, .14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 92%, rgba(139, 92, 246, .18), transparent 72%),
+    /* ★ 用户提供的动漫高亮背景图（底层） */
+    url('/images/aip-bg-anime-bright.jpg');
+  background-size:
+    26px 2px, 2px 26px, 26px 2px, 2px 26px,
+    26px 2px, 2px 26px,
+    auto,
+    44px 44px, 44px 44px,
+    auto,
+    auto, auto,
+    cover;
+  background-position:
+    16px 16px, 16px 16px, calc(100% - 16px) 16px, calc(100% - 16px) 16px,
+    16px calc(100% - 16px), 16px calc(100% - 16px),
+    0 0,
+    0 0, 0 0,
+    0 0,
+    0 0, 0 0,
+    center 38%;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+/* 扫描光带缓慢下移 */
+html .aip-welcome-bg::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 180px;
+  background: linear-gradient(180deg, transparent, rgba(177, 140, 255, .055), transparent);
+  pointer-events: none;
+  animation: aipSweep 9s linear infinite;
+  z-index: 0;
+}
+@keyframes aipSweep {
+  0% { transform: translateY(-200px); }
+  100% { transform: translateY(110vh); }
+}
+
+/* 欢迎页所有文字默认亮色 */
+html .aip-welcome-bg .text-gray-900,
+html .aip-welcome-bg .text-gray-800,
+html .aip-welcome-bg .text-gray-700,
+html .aip-welcome-bg .text-gray-600,
+html .aip-welcome-bg .text-gray-500 {
+  color: #dbe9f8 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+
+/* ---------- HERO 标题区 ---------- */
+html .aip-hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 4px 20px 2px;
+  animation: aipHeroIn .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes aipHeroIn {
+  from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+html .aip-hero-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px; letter-spacing: .28em; font-weight: 700;
+  color: var(--tac-cyan);
+  text-transform: uppercase;
+  opacity: .85;
+}
+html .aip-hero-kicker::before,
+html .aip-hero-kicker::after {
+  content: ''; width: 34px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tac-cyan));
+}
+html .aip-hero-kicker::after { background: linear-gradient(90deg, var(--tac-cyan), transparent); }
+html .aip-hero-title {
+  margin: 6px 0 2px;
+  font-family: 'tencentSans', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(52px, 8vw, 104px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: .04em;
+  background: linear-gradient(100deg, #ff3b5c 0%, #ff6b4a 28%, #eaf3ff 50%, #35d6ff 74%, #2f7bff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 24px rgba(177, 140, 255, .28)) drop-shadow(0 0 40px rgba(255, 70, 70, .18));
+}
+html .aip-hero-title .aip-hero-dim {
+  font-size: .34em; letter-spacing: .18em; font-weight: 700;
+  -webkit-text-fill-color: var(--tac-text-2);
+  vertical-align: middle;
+  margin-left: 12px;
+}
+html .aip-hero-sub {
+  margin-top: 8px;
+  font-size: clamp(13px, 1.6vw, 17px);
+  color: var(--tac-text-2);
+  letter-spacing: .06em;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.7);
+}
+html .aip-hero-sub b { color: var(--tac-text); font-weight: 700; }
+html .aip-hero-meta {
+  margin-top: 12px;
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px; letter-spacing: .12em;
+  color: #b9cee4;
+  text-shadow: 0 1px 4px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,.9);
+}
+html .aip-hero-meta i { width: 3px; height: 3px; border-radius: 50%; background: var(--tac-line-hi); }
+html .aip-hero-meta em { font-style: normal; color: #38d6a0; }
+
+/* ---------- 终端输入框 ---------- */
+html .aip-glass-input {
+  position: relative;
+  background: linear-gradient(180deg, rgba(13, 22, 36, .86), rgba(8, 13, 22, .9)) !important;
+  border: 1px solid rgba(177, 140, 255, .38) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow:
+    0 0 0 1px rgba(255, 70, 70, .10),
+    0 18px 50px rgba(0, 0, 0, .6),
+    0 0 34px rgba(139, 92, 246, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .06) !important;
+}
+html .aip-glass-input::before {
+  content: '';
+  position: absolute; left: -1px; top: -1px; width: 22px; height: 22px;
+  border-left: 2px solid var(--tac-alert); border-top: 2px solid var(--tac-alert);
+  pointer-events: none;
+}
+html .aip-glass-input::after {
+  content: '';
+  position: absolute; right: -1px; bottom: -1px; width: 22px; height: 22px;
+  border-right: 2px solid var(--tac-cyan); border-bottom: 2px solid var(--tac-cyan);
+  pointer-events: none;
+}
+html .aip-glass-input textarea,
+html .aip-glass-input input[type='text'] {
+  background-color: transparent !important;
+  color: #eaf3ff !important;
+  text-shadow: none !important;
+}
+html .aip-glass-input textarea::placeholder,
+html .aip-glass-input input::placeholder {
+  color: #6f88a6 !important;
+}
+html .aip-glass-input .bg-gray-100 {
+  background-color: rgba(177, 140, 255, .12) !important;
+  color: #cfe8ff !important;
+}
+html .aip-glass-input textarea,
+html .aip-glass-input input[type='text'] { caret-color: var(--tac-cyan); }
+
+/* ---------- 战术模块卡（替代刀形气泡，仅欢迎页） ---------- */
+html .aip-op-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 22px auto 0;
+  padding: 0 8px;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 900px) { html .aip-op-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { html .aip-op-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); } }
+
+html .aip-op-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 9px 10px;
+  background: linear-gradient(135deg, rgba(12, 20, 33, .96), rgba(7, 12, 20, .96));
+  border: 1px solid var(--tac-line-hi);
+  color: var(--tac-text);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+/* 卡内斜切角 */
+html .aip-op-card::before {
+  content: '';
+  position: absolute; right: 0; top: 0;
+  border-width: 0 12px 12px 0;
+  border-style: solid;
+  border-color: transparent var(--tac-bg) transparent transparent;
+}
+html .aip-op-card::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--tac-alert), var(--tac-cyan));
+  opacity: .55;
+  transition: opacity .16s ease;
+}
+html .aip-op-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(177, 140, 255, .7);
+  background: linear-gradient(135deg, rgba(20, 34, 54, .96), rgba(10, 18, 30, .96));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .5), 0 0 18px rgba(139, 92, 246, .22);
+}
+html .aip-op-card:hover::after { opacity: 1; }
+html .aip-op-card:active { transform: translateY(0); }
+html .aip-op-card:focus { outline: none !important; }
+
+html .aip-op-index {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px; font-weight: 800; letter-spacing: .03em;
+  color: var(--tac-alert);
+  border: 1px solid rgba(255, 70, 70, .35);
+  padding: 3px 5px;
+  background: rgba(255, 70, 70, .08);
+}
+html .aip-op-icon {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px;
+  color: var(--tac-cyan);
+  background: rgba(177, 140, 255, .10);
+  border: 1px solid rgba(177, 140, 255, .25);
+}
+html .aip-op-name {
+  flex: 1 1 auto;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0;
+  color: #dceaf9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html .aip-op-card:hover .aip-op-name { color: #fff; }
+
+/* 卡片 NEW 角标 */
+html .aip-op-badge {
+  position: absolute; top: -6px; right: -6px; z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- 帮助页 ---------- */
+html .aip-help-bg {
+  background-color: #04070d !important;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(177, 140, 255, .02) 4px),
+    linear-gradient(rgba(177, 140, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(177, 140, 255, .04) 1px, transparent 1px),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(139, 92, 246, .14), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(255, 70, 70, .10), transparent 70%),
+    #04070d;
+  background-size: auto, 40px 40px, 40px 40px, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+/* ---------- 底部 logo ---------- */
+html .aip-foot-logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 14px;
+  position: relative;
+  z-index: 2;
+}
+html .aip-foot-logo::before,
+html .aip-foot-logo::after {
+  content: ''; width: 26px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tac-cyan));
+}
+html .aip-foot-logo::after { background: linear-gradient(90deg, var(--tac-cyan), transparent); }
+
+/* ---------- 快速作战模块标题 ---------- */
+html .aip-ops-caption {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 26px auto 0;
+  max-width: 920px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; font-weight: 700; letter-spacing: .16em;
+  color: var(--tac-text-2);
+  position: relative; z-index: 2;
+}
+html .aip-ops-caption-line {
+  flex: 1 1 auto; height: 1px; max-width: 120px;
+  background: linear-gradient(90deg, transparent, var(--tac-line-hi));
+}
+html .aip-ops-caption-line:last-child { background: linear-gradient(90deg, var(--tac-line-hi), transparent); }
