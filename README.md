@@ -138,3 +138,18 @@ flowchart TD
   <img src="https://github.com/user-attachments/assets/67d1d685-218f-44d5-b554-314db02a90e6" width="72" alt="logo" /><br/>
   <sub>AIP · Built for defenders. · 墨诩自研 MoXu ZiYan Lab</sub>
 </p>
+
+## 社区论坛 · O站（OpenOrigin）
+
+长期讨论、教程沉淀与作品发布，欢迎来 **O站 · 前沿 AI 技术开源分享论坛**，破甲评测、逆向安全、Agent 实战都有对应板块：
+
+<p align="center">
+  <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/OpenOrigin-O%20%E7%AB%99%C2%B7%E5%89%8D%E6%B2%BF%20AI%20%E6%8A%80%E6%9C%AF%E5%BC%80%E6%BA%90%E5%88%86%E4%BA%AB%E8%AE%BA%E5%9D%9B-00D4AA?style=for-the-badge" alt="O站 OpenOrigin 论坛" /></a>
+</p>
+
+<p align="center">
+  <a href="https://openorigin.link/?view=list&section=10"><img src="https://img.shields.io/badge/%E7%A0%B4%E9%99%90-%E8%B6%8A%E7%8B%9C%20%2F%20%E6%B3%A8%E5%85%A5-ef4444?style=flat-square" alt="破限板块" /></a>
+  <a href="https://openorigin.link/?view=list&section=2"><img src="https://img.shields.io/badge/%E9%80%86%E5%90%91%E5%AE%89%E5%85%A8-%E8%84%B1%E5%A3%B3%20%2F%20%E5%8D%8F%E8%AE%AE-8b5cf6?style=flat-square" alt="逆向安全板块" /></a>
+  <a href="https://openorigin.link/?view=list&section=1"><img src="https://img.shields.io/badge/Agent-%E5%B7%A5%E5%85%B7%E9%93%BE%20%2F%20%E5%AE%9E%E6%B5%8B-2563eb?style=flat-square" alt="Agent 板块" /></a>
+  <a href="https://openorigin.link/?view=list&section=3"><img src="https://img.shields.io/badge/%E5%BC%80%E6%BA%90%E4%BD%9C%E5%93%81-%E9%A1%B9%E7%9B%AE%E5%8F%91%E5%B8%83-16a34a?style=flat-square" alt="开源作品板块" /></a>
+</p>
